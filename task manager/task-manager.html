@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineOS | Task Manager</title>
+  <link rel="stylesheet" href="task-manager.css">
+</head>
+<body class="tm-page">
+  <main class="tm-shell">
+    <header class="tm-header">
+      <div>
+        <p class="tm-eyebrow">CINEOS SYSTEM</p>
+        <h1>Task Manager</h1>
+        <p class="tm-subtitle">View and manage processes running inside the CineOS simulator.</p>
+      </div>
+      <a class="tm-back" href="../Homepage/index.html">← Cinema Manager</a>
+    </header>
+
+    <section class="tm-summary">
+      <article class="tm-card"><span>Active Processes</span><strong id="tm-active-count">0</strong></article>
+      <article class="tm-card"><span>Running</span><strong id="tm-running-count">0</strong></article>
+      <article class="tm-card"><span>Waiting</span><strong id="tm-waiting-count">0</strong></article>
+      <article class="tm-card"><span>Total Threads</span><strong id="tm-thread-count">0</strong></article>
+    </section>
+
+    <section class="tm-panel">
+      <div class="tm-panel-heading">
+        <div>
+          <h2>Processes</h2>
+          <p>Process information is read from CineOSCore.</p>
+        </div>
+        <button id="tm-refresh" class="tm-button" type="button">Refresh</button>
+      </div>
+      <div class="tm-table-wrap">
+        <table class="tm-table">
+          <thead>
+            <tr>
+              <th>PID</th><th>Process Name</th><th>State</th><th>Priority</th><th>CPU Burst</th><th>Threads</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tm-process-rows">
+            <tr><td colspan="7" class="tm-empty">Loading process table...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="tm-message" class="tm-message" role="status">Waiting for CineOSCore...</p>
+    </section>
+
+    <!-- TASK MANAGER TABS -->
+<section class="tm-panel tm-tabs-panel">
+
+    <div class="tm-tabs">
+        <button class="tm-tab active" data-tab="processes">
+            Processes
+        </button>
+
+        <button class="tm-tab" data-tab="scheduler">
+            CPU Scheduler
+        </button>
+
+        <button class="tm-tab" data-tab="time-machine">
+            Time Machine
+        </button>
+
+        <button class="tm-tab" data-tab="why-explainer">
+            Why? Explainer
+        </button>
+    </div>
+
+</section>
+    
+<section class="tm-panel scheduler-panel">
+    <div class="tm-panel-heading">
+        <div>
+            <h2>CPU Scheduler</h2>
+            <p>Configure and simulate CPU scheduling algorithms.</p>
+        </div>
+    </div>
+
+<!-- CINEOS SCENARIO SKIN -->
+<section class="scenario-skin">
+    <div class="scenario-header">
+        <div>
+            <span class="scenario-label">REAL-LIFE SCENARIO</span>
+            <h3>Cinema Ticketing Operations</h3>
+            <p>
+                A cinema handles multiple ticket booking requests.
+                Each request waits for service, receives processing time,
+                and may wait for external operations.
+            </p>
+        </div>
+    </div>
+
+    <h4>Story ↔ Operating System Mapping</h4>
+
+    <div class="scenario-mapping">
+        <div class="mapping-item">
+            <span>Ticket Booking Request</span>
+            <strong>Process</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Ticket Counter</span>
+            <strong>CPU</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Customer Waiting Line</span>
+            <strong>Ready Queue</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Customer Being Served</span>
+            <strong>Running Process</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Service Time</span>
+            <strong>CPU Burst</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Waiting for Payment or Printing</span>
+            <strong>I/O Waiting</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Booking Information Record</span>
+            <strong>PCB</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Separate Booking Tasks</span>
+            <strong>Threads</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Clerk Switching Customers</span>
+            <strong>Context Switch</strong>
+        </div>
+
+        <div class="mapping-item">
+            <span>Cinema Operations Manager</span>
+            <strong>Kernel</strong>
+        </div>
+    </div>
+  </section>
+
+    <div class="scheduler-controls">
+        <div class="scheduler-field">
+            <label for="scheduler-algorithm">Scheduling Algorithm</label>
+            <select id="scheduler-algorithm">
+                <option value="FCFS">First Come First Served (FCFS)</option>
+                <option value="SJF">Shortest Job First (SJF)</option>
+                <option value="RR">Round Robin (RR)</option>
+                <option value="PRIORITY">Priority Scheduling</option>
+            </select>
+        </div>
+
+        <div class="scheduler-field" id="quantum-field">
+            <label for="scheduler-quantum">Time Quantum</label>
+            <input type="number" id="scheduler-quantum"
+                   min="1" value="2">
+        </div>
+    </div>
+
+    <div class="scheduler-buttons">
+        <button id="scheduler-start" class="tm-button">Start</button>
+        <button id="scheduler-pause" class="tm-button" disabled>Pause</button>
+        <button id="scheduler-step" class="tm-button">Step</button>
+        <button id="scheduler-reset" class="tm-button">Reset</button>
+    </div>
+
+    
+    <p id="scheduler-status" class="tm-message">
+        Scheduler ready. Select an algorithm to begin.
+    </p>
+
+    <div class="scheduler-live-grid">
+        <div class="tm-card">
+            <span>Current Running Process</span>
+            <strong id="scheduler-running">CPU Idle</strong>
+        </div>
+
+        <div class="tm-card">
+            <span>Remaining CPU Burst</span>
+            <strong id="scheduler-remaining">—</strong>
+        </div>
+
+        <div class="tm-card">
+            <span>Current Time</span>
+            <strong id="scheduler-time">0</strong>
+        </div>
+
+        <div class="tm-card">
+            <span>Context Switches</span>
+            <strong id="scheduler-context-switches">0</strong>
+        </div>
+    </div>
+
+
+    <div class="scheduler-results">
+        <h3>CPU Timeline</h3>
+        <div id="scheduler-gantt" class="scheduler-gantt">
+            <p>No simulation running.</p>
+        </div>
+
+        <h3>Ready Queue</h3>
+        <div id="scheduler-ready-queue">
+            <p>Waiting for simulation...</p>
+        </div>
+
+        <h3>Scheduling Metrics</h3>
+        <div class="scheduler-metrics">
+            <div class="tm-card">
+                <span>Average Waiting Time</span>
+                <strong id="scheduler-waiting">0</strong>
+            </div>
+            <div class="tm-card">
+                <span>Average Turnaround Time</span>
+                <strong id="scheduler-turnaround">0</strong>
+            </div>
+            <div class="tm-card">
+                <span>Average Response Time</span>
+                <strong id="scheduler-response">0</strong>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="tm-panel tm-note">
+      <h2>About Task Manager</h2>
+      <p>Terminating a process changes its state in the simulator. It does not close your browser or stop the actual website.</p>
+    </section>
+  </main>
+</body>
+  <script src="../Homepage/os-core.js"></script>
+  <script src="scheduler-engine.js"></script>
+  <script src="scheduler-ui.js"></script>
+  <script src="task-manager.js"></script>
+</html>

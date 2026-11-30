@@ -1,0 +1,652 @@
+* { 
+    box-sizing: border-box; 
+}
+.tm-page {
+    margin: 0; 
+    min-height: 100vh; 
+    background: #111a2e; 
+    color: #172033; 
+    font-family: Arial, sans-serif; 
+    }
+.tm-shell { 
+    width: min(1200px, 100%); 
+    margin: auto; 
+    padding: 30px; 
+}
+.tm-header, .tm-panel-heading { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    gap: 18px; 
+    flex-wrap: wrap; 
+    }
+.tm-header { 
+    margin-bottom: 26px; 
+}
+.tm-eyebrow { 
+    margin: 0 0 7px; 
+    color: #64748b; 
+    font-size: 11px; 
+    font-weight: 800; 
+    letter-spacing: 2px; 
+}
+.tm-header h1 {
+    margin: 0; 
+    font-size: clamp(27px, 4vw, 36px);
+    color: #b1a4a4;
+}
+.tm-subtitle, .tm-panel-heading p {
+    color: #64748b;
+    margin: 8px 0 0; 
+    font-size: 14px; 
+}
+.tm-back { 
+    color: #334155; 
+    text-decoration: none; 
+    border: 1px solid #cbd5e1; 
+    padding: 10px 14px; 
+    border-radius: 8px; 
+    background: #999494;
+}
+.tm-summary { 
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px; 
+    margin-bottom: 18px; 
+}
+.tm-card, .tm-panel { 
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px; 
+}
+.tm-card { 
+    padding: 18px;
+ }
+.tm-card span {
+    display: block; 
+    color: #64748b; 
+    font-size: 13px; 
+}
+.tm-card strong {
+    display: block; 
+    margin-top: 8px; 
+    font-size: 27px;
+}
+.tm-panel {
+    padding: 21px; 
+    margin-bottom: 18px; 
+}
+.tm-panel h2 {
+    margin: 0;
+    font-size: 18px; 
+}
+.tm-button { 
+    background: #2563eb; 
+    color: white; 
+    border: 0; 
+    padding: 10px 16px; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    cursor: pointer; 
+}
+.tm-button:disabled {
+    opacity: .5;
+    cursor: not-allowed; 
+}
+.tm-table-wrap {
+    overflow-x: auto;
+    margin-top: 18px; 
+}
+.tm-table {
+    width: 100%; 
+    border-collapse: collapse; 
+    min-width: 760px; 
+    text-align: left; 
+    font-size: 13px; 
+}
+.tm-table th { 
+    color: #64748b; 
+    font-size: 11px; 
+    text-transform: uppercase; 
+    letter-spacing: .5px; 
+}
+.tm-table th, .tm-table td {
+    padding: 13px 11px;
+    border-bottom: 1px solid #e8edf3; 
+}
+.tm-table tbody tr:last-child td { 
+    border-bottom: 0; 
+}
+.tm-state { 
+    display: inline-block; 
+    padding: 5px 8px; 
+    border-radius: 20px; 
+    background: #e2e8f0; 
+    color: #334155; 
+    font-size: 10px; 
+    font-weight: 800; 
+}
+.tm-state.running { 
+    background: #dcfce7; 
+    color: #166534; 
+}
+.tm-state.waiting { 
+    background: #fef3c7; 
+    color: #92400e; 
+}
+.tm-state.ready { 
+    background: #dbeafe; 
+    color: #1d4ed8; 
+}
+.tm-state.terminated { 
+    background: #fee2e2; 
+    color: #991b1b; 
+}
+.tm-terminate { 
+    border: 1px solid #fecaca; 
+    color: #b91c1c; 
+    background: #fff; 
+    border-radius: 7px; 
+    padding: 7px 10px; 
+    cursor: pointer; 
+    font-weight: 700; 
+}
+.tm-terminate:disabled { 
+    opacity: .45; 
+    cursor: not-allowed; 
+}
+.tm-empty { 
+    text-align: center; 
+    color: #64748b; 
+    padding: 28px !important; 
+}
+.tm-message { 
+    min-height: 18px; 
+    color: #64748b; 
+    font-size: 12px; 
+    margin: 14px 0 0; 
+}
+.tm-note p {
+    color: #64748b; 
+    font-size: 13px; 
+    line-height: 1.6; 
+    margin-bottom: 0; 
+}
+@media (max-width: 760px) { .tm-shell { padding: 18px; } .tm-summary { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .tm-shell { padding: 12px; } .tm-panel { padding: 15px; } .tm-card { padding: 14px; } }
+
+.scheduler-live-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.scheduler-live-grid .tm-card {
+    min-width: 0;
+}
+
+.scheduler-live-grid .tm-card strong {
+    display: block;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.ready-queue-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.ready-process {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #e8efff;
+    color: #2455a4;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gantt-idle {
+    background: #64748b !important;
+}
+
+@media (max-width: 760px) {
+    .scheduler-live-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .scheduler-live-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gantt-timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    min-height: 85px;
+    overflow-x: auto;
+    padding: 12px 0;
+}
+
+.gantt-block {
+    flex: 1;
+    min-width: 65px;
+    min-height: 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.gantt-block.gantt-running {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+.gantt-idle {
+    background: #64748b !important;
+}
+
+.gantt-time,
+.gantt-active {
+    font-size: 10px;
+}
+
+.gantt-active {
+    color: #bbf7d0;
+    font-weight: bold;
+}
+
+.gantt-current-time {
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* Gantt Chart - Different Process Colors */
+
+.gantt-block {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Browser */
+.gantt-block[data-pid="1"] {
+    background: #2563eb;
+}
+
+/* File Manager */
+.gantt-block[data-pid="2"] {
+    background: #0f766e;
+}
+
+/* System Monitor */
+.gantt-block[data-pid="3"] {
+    background: #9333ea;
+}
+
+/* Task Manager */
+.gantt-block[data-pid="4"] {
+    background: #c2410c;
+}
+
+/* Running Process Indicator */
+.gantt-block.gantt-running {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+/* CPU Idle */
+.gantt-block.gantt-idle {
+    background: #475569 !important;
+    color: #e2e8f0;
+}
+
+/* SCENARIO SKIN */
+
+.scenario-skin {
+    margin: 22px 0;
+    padding: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.35);
+}
+
+.scenario-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #3e5169;
+    font-weight: 700;
+}
+
+.scenario-header h3 {
+    margin: 8px 0;
+}
+
+.scenario-header p {
+    color: #485568;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.scenario-skin h4 {
+    margin: 22px 0 12px;
+}
+
+.scenario-mapping {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mapping-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(51, 65, 85, 0.5);
+}
+
+.mapping-item span {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.mapping-item strong {
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .scenario-mapping {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* DUAL VIEW */
+
+#dual-view-toggle {
+    white-space: nowrap;
+}
+
+.story-view-dashboard {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 12px;
+}
+
+.story-view-dashboard h3 {
+    margin: 18px 0 12px;
+}
+
+.story-view-dashboard > h3:first-child {
+    margin-top: 0;
+}
+
+.story-view-dashboard > p {
+    color: var(--text-muted, #94a3b8);
+}
+
+.story-live-grid,
+.story-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.story-queue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.story-customer {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(15, 118, 110, 0.16);
+    color: #0f9488;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.story-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 5px;
+    min-height: 70px;
+}
+
+.story-timeline-block {
+    flex: 1;
+    min-width: 75px;
+    padding: 12px 8px;
+    border-radius: 8px;
+    background: #0f766e;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.story-timeline-block small {
+    font-size: 10px;
+}
+
+.story-idle {
+    background: #64748b;
+}
+
+.story-note {
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .story-live-grid,
+    .story-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .scheduler-panel .tm-panel-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* ==========================================
+   WHY? SCHEDULING EXPLAINER
+========================================== */
+
+.why-explainer-panel {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 12px;
+}
+
+.why-explainer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.why-decision-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.why-decision-button {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.why-decision-button:hover,
+.why-decision-active {
+    background: rgba(37, 99, 235, 0.12);
+    border-color: #2563eb;
+}
+
+.why-explanation {
+    padding: 16px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.08);
+}
+
+.why-explanation h4 {
+    margin-top: 0;
+}
+
+.why-explanation p {
+    line-height: 1.6;
+}
+
+.why-explanation small {
+    display: block;
+    margin-top: 12px;
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .why-explainer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   TIME MACHINE
+========================================== */
+
+.time-machine-panel {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid var(--border-color, #334155);
+    border-radius: 12px;
+}
+
+.time-machine-info {
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.08);
+    font-size: 14px;
+}
+
+.time-machine-slider {
+    width: 100%;
+    margin: 15px 0;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.time-machine-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.time-machine-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .time-machine-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .time-machine-buttons button:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* TASK MANAGER TAB NAVIGATION */
+
+.tm-tabs-panel {
+    padding: 14px 20px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-color: transparent;
+    
+}
+
+.tm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    
+    
+}
+
+.tm-tab {
+    background: #c8cfd8;
+    color: #334155;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    height: 50px;
+    
+}
+
+.tm-tab:hover {
+    background: #cbd5e1;
+}
+
+.tm-tab.active {
+    background: #2563eb;
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .tm-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tm-tab {
+        width: 100%;
+    }
+}
+

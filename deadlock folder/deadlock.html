@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineOS | Deadlock Detector</title>
+  <link rel="stylesheet" href="deadlock.css">
+</head>
+<body class="dl-page">
+  <main class="dl-shell">
+    <!-- Top Header -->
+    <header class="dl-header">
+      <div>
+        <p class="dl-eyebrow">CINEOS SYSTEM</p>
+        <h1>Deadlock Detector</h1>
+        <p class="dl-subtitle">Resource allocation, wait-for graph, and deadlock recovery.</p>
+      </div>
+      <a class="dl-back" href="../Homepage/index.html">← Cinema Manager</a>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="dl-summary" aria-label="System Summary">
+      <article class="dl-card">
+        <span>Deadlock Status</span>
+        <strong id="dl-status">SAFE</strong>
+      </article>
+      <article class="dl-card">
+        <span>Resources In Use</span>
+        <strong id="dl-in-use">0</strong>
+      </article>
+      <article class="dl-card">
+        <span>Blocked Processes</span>
+        <strong id="dl-blocked">0</strong>
+      </article>
+      <article class="dl-card">
+        <span>Processes In Cycle</span>
+        <strong id="dl-involved">0</strong>
+      </article>
+    </section>
+
+    <!-- Resource Control Panel -->
+    <section class="dl-panel">
+      <div class="dl-heading">
+        <div>
+          <h2>Resource Control</h2>
+          <p>Each resource can be held by one process at a time.</p>
+        </div>
+        <button id="dl-demo" class="dl-button dl-secondary" type="button">
+          Load Deadlock Demo
+        </button>
+      </div>
+
+      <div class="dl-controls">
+        <label for="dl-process">
+          Process
+          <select id="dl-process"></select>
+        </label>
+        <label for="dl-resource">
+          Resource
+          <select id="dl-resource"></select>
+        </label>
+        <button id="dl-request" class="dl-button" type="button">Request</button>
+        <button id="dl-release" class="dl-button dl-secondary" type="button">Release</button>
+      </div>
+
+      <p id="dl-message" class="dl-message" role="status">Ready.</p>
+    </section>
+
+    <!-- Resource Allocation Graph Panel -->
+    <section class="dl-panel">
+      <div class="dl-heading">
+        <div>
+          <h2>Resource Allocation Graph</h2>
+          <p>
+            Solid arrow: resource is held by a process. Dashed arrow: process is waiting.
+            Red means part of a deadlock cycle.
+          </p>
+        </div>
+        <div class="dl-actions">
+          <button id="dl-detect" class="dl-button" type="button">Detect Deadlock</button>
+          <button id="dl-recover" class="dl-button dl-danger" type="button" disabled>
+            Recover
+          </button>
+        </div>
+      </div>
+
+      <div id="dl-graph" class="dl-graph"></div>
+      <p id="dl-result" class="dl-message">No check has been run yet.</p>
+    </section>
+
+    <!-- Resources Table Panel -->
+    <section class="dl-panel">
+      <h2>Resources</h2>
+      <div class="dl-table-wrap">
+        <table class="dl-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Resource</th>
+              <th>Held By</th>
+              <th>Waiting Queue</th>
+            </tr>
+          </thead>
+          <tbody id="dl-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../Homepage/os-core.js"></script>
+  <script src="deadlock.js"></script>
+</body>
+</html>

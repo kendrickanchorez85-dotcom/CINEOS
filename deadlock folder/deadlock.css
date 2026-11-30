@@ -1,0 +1,265 @@
+/* =========================================
+   RESET & BASE STYLES
+   ========================================= */
+* {
+  box-sizing: border-box;
+}
+
+.dl-page {
+  margin: 0;
+  min-height: 100vh;
+  background: #111a2e;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.dl-shell {
+  width: min(1100px, 100%);
+  margin: auto;
+  padding: 30px;
+}
+
+/* =========================================
+   HEADER & TYPOGRAPHY
+   ========================================= */
+.dl-header,
+.dl-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.dl-header {
+  margin-bottom: 26px;
+}
+
+.dl-eyebrow {
+  margin: 0 0 7px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dl-header h1 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 36px);
+  color: #b1a4a4;
+}
+
+.dl-subtitle,
+.dl-heading p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dl-back {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #999494;
+  color: #334155;
+  text-decoration: none;
+}
+
+/* =========================================
+   CARDS & PANELS
+   ========================================= */
+.dl-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.dl-card,
+.dl-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.dl-card {
+  padding: 18px;
+}
+
+.dl-card span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dl-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 27px;
+}
+
+.dl-card strong.dl-bad {
+  color: #b91c1c;
+}
+
+.dl-card strong.dl-good {
+  color: #15803d;
+}
+
+.dl-panel {
+  padding: 21px;
+  margin-bottom: 18px;
+}
+
+.dl-panel h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* =========================================
+   CONTROLS, INPUTS & BUTTONS
+   ========================================= */
+.dl-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  margin-top: 18px;
+}
+
+.dl-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dl-controls select {
+  min-width: 190px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.dl-button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dl-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dl-secondary {
+  background: #475569;
+}
+
+.dl-danger {
+  background: #b91c1c;
+}
+
+/* =========================================
+   STATUS MESSAGES
+   ========================================= */
+.dl-message {
+  min-height: 18px;
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dl-message.dl-bad {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.dl-message.dl-good {
+  color: #15803d;
+  font-weight: 700;
+}
+
+/* =========================================
+   DATA VISUALIZATION & TABLES
+   ========================================= */
+.dl-graph {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.dl-graph svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.dl-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.dl-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.dl-table th,
+.dl-table td {
+  padding: 13px 11px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.dl-table th {
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dl-empty {
+  padding: 22px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+@media (max-width: 760px) {
+  .dl-shell {
+    padding: 18px;
+  }
+
+  .dl-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .dl-shell {
+    padding: 12px;
+  }
+
+  .dl-controls select {
+    min-width: 100%;
+  }
+}

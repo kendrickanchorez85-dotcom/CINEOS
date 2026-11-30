@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineOS | Kernel Console</title>
+
+    
+    <link rel="stylesheet" href="kernel.css">
+</head>
+
+<body>  
+
+    <main class="kernel-container">
+
+        <header class="kernel-header">
+            <div>
+                <p>CINEOS SYSTEM</p>
+                <h1>Kernel Console</h1>
+                <p>System diagnostics and kernel monitoring</p>
+            </div>
+
+            <a href="../Homepage/index.html" class="back-button">
+                ← Back to Cinema Manager
+            </a>
+        </header>
+
+        <!-- Kernel Statistics -->
+        <section class="kernel-stats">
+
+            <div class="kernel-panel">
+                <p>Kernel Status</p>
+                <h2 id="kernel-status">INITIALIZING</h2>
+            </div>
+
+            <div class="kernel-panel">
+                <p>System Calls</p>
+                <h2 id="system-call-count">0</h2>
+            </div>
+
+            <div class="kernel-panel">
+                <p>Kernel Logs</p>
+                <h2 id="kernel-log-count">0</h2>
+            </div>
+
+            <div class="kernel-panel">
+                <p>Current Mode</p>
+                <h2 id="kernel-mode">USER</h2>
+            </div>
+
+        </section>
+
+        <!-- Diagnostic Center -->
+        <section class="kernel-panel diagnostic-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>System Diagnostics</h2>
+                    <p>Test CineOS kernel operations.</p>
+                </div>
+
+                <button id="run-diagnostics">
+                    Run Diagnostics
+                </button>
+            </div>
+
+            <div id="diagnostic-results">
+
+                <div class="diagnostic-item">
+                    <span>CREATE_PROCESS</span>
+                    <strong class="diagnostic-status">NOT TESTED</strong>
+                </div>
+
+                <div class="diagnostic-item">
+                    <span>TERMINATE_PROCESS</span>
+                    <strong class="diagnostic-status">NOT TESTED</strong>
+                </div>
+
+                <div class="diagnostic-item">
+                    <span>CREATE_THREAD</span>
+                    <strong class="diagnostic-status">NOT TESTED</strong>
+                </div>
+
+                <div class="diagnostic-item">
+                    <span>IO_REQUEST</span>
+                    <strong class="diagnostic-status">NOT TESTED</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        
+        <section class="kernel-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Kernel Logs</h2>
+                    <p>Recorded system activities.</p>
+                </div>
+
+                <button id="refresh-kernel-logs" type="button">
+                    Refresh Logs
+                </button>
+            </div>
+
+            <div id="kernel-log-container">
+                <p class="kernel-empty">Waiting for kernel activity...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    
+    <script src="../Homepage/os-core.js" defer></script>
+    <script src="kernel.js" defer></script>
+
+</body>
+</html>

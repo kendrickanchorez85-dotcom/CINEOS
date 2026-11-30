@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineOS | System Monitor</title>
+  <link rel="stylesheet" href="system-monitor.css">
+</head>
+<body class="sm-page">
+  <main class="sm-shell">
+    <header class="sm-header">
+      <div>
+        <p class="sm-eyebrow">CINEOS SYSTEM</p>
+        <h1>System Monitor</h1>
+        <p class="sm-subtitle">Monitor simulated CPU, memory, process, thread, and kernel activity.</p>
+      </div>
+      <a class="sm-back" href="../Homepage/index.html">← Cinema Manager</a>
+    </header>
+
+    <section class="sm-grid">
+      <article class="sm-card">
+        <div class="sm-card-top"><span>CPU Activity</span><span class="sm-dot"></span></div>
+        <strong id="sm-cpu">0%</strong>
+        <p id="sm-cpu-detail">No process currently running</p>
+        <div class="sm-meter"><span id="sm-cpu-bar"></span></div>
+      </article>
+      <article class="sm-card">
+        <div class="sm-card-top"><span>Simulated Memory</span></div>
+        <strong id="sm-memory">0 MB</strong>
+        <p id="sm-memory-detail">Estimated usage by active processes</p>
+        <div class="sm-meter"><span id="sm-memory-bar"></span></div>
+      </article>
+      <article class="sm-card">
+        <div class="sm-card-top"><span>Active Processes</span></div>
+        <strong id="sm-processes">0</strong>
+        <p>Not including terminated processes</p>
+      </article>
+      <article class="sm-card">
+        <div class="sm-card-top"><span>Active Threads</span></div>
+        <strong id="sm-threads">0</strong>
+        <p>Threads not marked finished or terminated</p>
+      </article>
+    </section>
+
+    <section class="sm-panel">
+      <div class="sm-panel-heading">
+        <div><h2>CPU Activity History</h2><p>Recent simulator snapshots. This is not physical CPU telemetry.</p></div>
+        <span id="sm-updated">Waiting for data</span>
+      </div>
+      <canvas id="sm-chart" height="115" aria-label="CPU activity history chart"></canvas>
+    </section>
+
+    <section class="sm-panel">
+      <div class="sm-panel-heading">
+        <div><h2>Kernel Activity</h2><p>System calls recorded by CineOSCore.</p></div>
+        <strong id="sm-system-calls">0</strong>
+      </div>
+      <div class="sm-kernel-row"><span>Current Mode</span><strong id="sm-mode">USER</strong></div>
+      <div class="sm-kernel-row"><span>Latest Kernel Event</span><strong id="sm-latest-event">No events recorded</strong></div>
+      <p class="sm-disclaimer">Metrics are calculated from the simulator's process and thread records. Memory is an estimate; CPU activity represents whether the simulated CPU has a RUNNING process.</p>
+    </section>
+  </main>
+</body>
+  <script src="../Homepage/os-core.js" defer></script>
+  <script src="system-monitor.js" defer></script>
+</html>

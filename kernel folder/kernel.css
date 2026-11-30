@@ -1,0 +1,192 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #111a2e;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+.kernel-container {
+    width: min(1180px, 100%);
+    margin: auto;
+    padding: 30px;
+}
+
+.kernel-header,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.kernel-header {
+    margin-bottom: 26px;
+}
+
+.kernel-header p,
+.section-heading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.kernel-header h1 {
+    margin: 5px 0;
+    font-size: 32px;
+    color:#b1a4a4
+}
+
+.back-button {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #334155;
+    text-decoration: none;
+    background: #b1a4a4;
+}
+
+.kernel-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.kernel-panel {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 21px;
+    margin-bottom: 18px;
+}
+
+.kernel-stats .kernel-panel {
+    margin: 0;
+}
+
+.kernel-stats p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.kernel-stats h2 {
+    font-size: 23px;
+}
+
+.section-heading {
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+#run-diagnostics,
+#refresh-kernel-logs {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.diagnostic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 2px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 13px;
+}
+
+.diagnostic-status {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.diagnostic-status.testing {
+    color: #b45309;
+}
+
+.diagnostic-status.passed {
+    color: #15803d;
+}
+
+.diagnostic-status.failed {
+    color: #b91c1c;
+}
+
+.diagnostic-status.not-tested {
+    color: #64748b;
+}
+
+#kernel-log-container {
+    max-height: 430px;
+    overflow-y: auto;
+}
+
+.kernel-log-entry {
+    display: grid;
+    grid-template-columns: 105px 70px 1fr;
+    gap: 12px;
+    padding: 13px 4px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: 12px;
+}
+
+.kernel-log-time {
+    color: #64748b;
+}
+
+.kernel-log-mode {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.kernel-log-message {
+    overflow-wrap: anywhere;
+}
+
+.kernel-empty {
+    text-align: center;
+    padding: 24px;
+    color: #64748b;
+}
+
+@media (max-width: 760px) {
+    .kernel-container {
+        padding: 18px;
+    }
+
+    .kernel-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .kernel-container {
+        padding: 12px;
+    }
+
+    .diagnostic-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kernel-log-entry {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
