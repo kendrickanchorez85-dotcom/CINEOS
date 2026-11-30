@@ -11,7 +11,7 @@ const movies = [
         duration: "155 minutes",
         rating: "R-13",
         price: 350,
-        poster: "/images/poster.jfif",
+        poster: "../images/poster.jfif",
         description: "After losing his family and watching his younger sister become a demon, Tanjiro Kamado joins the Demon Slayer Corps to avenge them. The leader of the Twelve Kizuki captures Lady Tamayo after Ubuyashiki's attempt to stop him fails, plunging Tanjiro, Zenitsu, Inosuke, and the Hashira into the demons' stronghold, the Infinity Castle. Now, they must face off against some of their most powerful foes.",
         schedules: ["10:00 AM", "6:30 PM"]
     },
@@ -22,7 +22,7 @@ const movies = [
         duration: "145 minutes",
         rating: "PG-13",
         price: 260,
-        poster: "/images/spiderman poster.jfif",
+        poster: "../images/spiderman poster.jfif",
         description: "It's a brand-new day for Peter Parker. Fighting crime full-time as Spider-Man in a world that doesn't remember him-and the pressure of seeing his old friends move on without him-sparks a change in Peter he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves -- a powerful villain no one can even see. The world may have forgotten Peter Parker, but he hasn't forgotten them.",
         schedules: ["10:30 AM", "12:30 PM", "7:00 PM"]
     },
@@ -33,7 +33,7 @@ const movies = [
         duration: "195 minutes",
         rating: "PG-13",
         price: 300,
-        poster: "/images/titanic poster.jfif",
+        poster: "../images/titanic poster.jfif",
         description: "Titanic during its ill-fated April 1912 maiden voyage before the ship hits an iceberg and sinks.",
         schedules: ["10:30 AM", "1:00 PM", "4:00 PM", "7:30 PM"]
     },
@@ -44,7 +44,7 @@ const movies = [
         duration: "152 minutes",
         rating: "PG",
         price: 220,
-        poster: "/images/Harry potter poster.jfif",
+        poster: "../images/Harry potter poster.jfif",
         description: "A young wizard named Harry Potter and his battle against the dark wizard Lord Voldemort. Raised by his cruel, non-magical aunt and uncle, Harry learns at age 11 that he is a wizard and famous in the magical world as the boy who lived after surviving Voldemort's attack that killed his parents.",
         schedules: ["9:00 AM", "3:00 PM"]
     },
@@ -55,7 +55,7 @@ const movies = [
         duration: "99 minutes",
         rating: "Rated-16",
         price: 220,
-        poster: "/images/Annabelle poster.jfif",
+        poster: "../images/Annabelle poster.jfif",
         description: "John Form gifts his pregnant wife Mia a vintage doll, which a satanic cult's violent home invasion turns into a vessel for a soul-hunting demon.",
         schedules: ["2:40 PM", "6:00 PM"]
     },
@@ -66,7 +66,7 @@ const movies = [
         duration: "85 minutes",
         rating: "PG",
         price: 220,
-        poster: "/images/When life Gives you tangerines.jpg",
+        poster: "../images/When life Gives you tangerines.jpg",
         description: "Ae-sun and Gwan-sik from their youth on Jeju Island in the 1950s through decades of family life, hardship, and changing times in South Korea.",
         schedules: ["11:00 AM", "3:00 PM"]
     }
